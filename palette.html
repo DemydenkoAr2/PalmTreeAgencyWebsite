@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palm Tree Agency: palettes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Geologica:wght@400;600&family=Golos+Text:wght@400;600&family=Sofia+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&family=Unbounded:wght@700&family=Manrope:wght@400;600&family=Bricolage+Grotesque:wght@400;600;800&family=Shrikhand&family=Outfit:wght@400;600&family=Space+Mono:wght@700&family=Space+Grotesk:wght@400;600&family=Archivo+Black&family=Archivo:wght@400;600&family=Red+Hat+Display:wght@900&family=Red+Hat+Text:wght@400;600&family=Rubik:wght@400;600;800&family=Barlow+Condensed:wght@800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@800&family=Geist+Mono:wght@800&family=Fira+Code:wght@700&family=IBM+Plex+Mono:wght@700&family=Martian+Mono:wght@800&family=Azeret+Mono:wght@800&family=Red+Hat+Mono:wght@700&family=Roboto+Mono:wght@700&family=Onest:wght@400;600&display=swap">
+<style>
+/* --c0…--c4: background, blocks, text, main accent, second accent. --i0…--i4: readable text on top of each */
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;background:var(--c0);color:var(--c2);font:400 16px/1.45 var(--ft),sans-serif;transition:background-color .3s,color .3s}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px;padding:24px clamp(20px,3vw,44px)}
+.top h1{font-size:clamp(20px,1.8vw,28px);font-weight:600;line-height:1.2}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{width:52px;padding:4px 4px 2px;background:transparent;border-radius:8px;font-size:14px}
+.pick i{display:flex;height:28px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--c2) 35%,transparent)}
+.pick i span{flex:1}
+.pick [aria-pressed=true]{background:var(--c2);color:var(--c0);font-weight:600}
+.demo{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:16px clamp(20px,3vw,44px) 32px}
+.demo h2{font-family:var(--fh),sans-serif;font-size:clamp(36px,5vw,80px);font-weight:var(--fw);line-height:1.03;letter-spacing:-.035em}
+.demo h2 em{font-style:normal;color:var(--mark)}
+.demo p{margin:20px 0 28px;font-size:18px;max-width:34ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.acts span{padding:13px 26px;border-radius:8px;font-weight:600}
+.acts span:first-child{background:var(--c3);color:var(--i3)}
+.acts span:last-child{box-shadow:inset 0 0 0 2px var(--c2)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles div{min-height:clamp(110px,19svh,180px);padding:20px;border-radius:12px;display:flex;align-items:flex-end;font-family:var(--fh),sans-serif;font-weight:var(--fw);font-size:clamp(17px,1.5vw,22px);line-height:1.2}
+.tiles div:nth-child(1){grid-column:span 2;background:var(--c1);color:var(--i1)}
+.tiles div:nth-child(2){background:var(--c3);color:var(--i3)}
+.tiles div:nth-child(3){background:var(--c4);color:var(--i4)}
+.strip{display:grid;grid-template-columns:2.4fr 1.6fr 1fr 1fr 1fr;border-top:1px solid var(--c1)}
+.strip button{min-height:104px;padding:14px clamp(12px,1.6vw,24px);text-align:left;display:flex;flex-direction:column;justify-content:flex-end;transition:background-color .3s}
+.strip button:focus-visible{outline-color:currentColor;outline-offset:-6px}
+.strip b{font-weight:600;font-size:clamp(16px,1.4vw,21px)}
+.fonts{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(20px,3vw,44px) 16px}
+.fonts button{padding:6px 12px;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c2) 45%,transparent);font-size:15px;transition:background-color .2s,color .2s}
+.fonts button:hover{background:var(--c1)}
+.fonts [aria-pressed=true]{background:var(--c2);color:var(--c0)}
+/* Button animations: a different one for each palette (data-p) */
+.acts span{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;user-select:none;transition:background-color .25s,color .25s,transform .25s,box-shadow .25s}
+.acts span::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c2);transform:scale(0);transition:transform .3s}
+/* 1 lift */
+[data-p="1"] .acts span:hover{transform:translateY(-4px);background:var(--c2);color:var(--c0)}
+/* 2 fill from the left */
+[data-p="2"] .acts span::before{transform:scaleX(0);transform-origin:left}
+[data-p="2"] .acts span:hover::before{transform:none}
+/* 3 fill from the bottom */
+[data-p="3"] .acts span::before{transform:scaleY(0);transform-origin:bottom}
+[data-p="3"] .acts span:hover::before{transform:none}
+[data-p="2"] .acts span:hover,[data-p="3"] .acts span:hover{color:var(--c0)}
+/* 4 grow */
+[data-p="4"] .acts span:hover{transform:scale(1.08)}
+/* 5 solid shadow */
+[data-p="5"] .acts span:hover{transform:translate(-4px,-4px);box-shadow:inset 0 0 0 2px var(--c2),5px 5px 0 var(--c4)}
+/* 6 glow */
+[data-p="6"] .acts span:first-child:hover{background:var(--c4);color:var(--i4);box-shadow:0 0 32px var(--c4)}
+[data-p="6"] .acts span:last-child:hover{color:var(--c4);box-shadow:inset 0 0 0 2px var(--c4),0 0 24px color-mix(in srgb,var(--c4) 45%,transparent)}
+[data-p] .acts span:active{transform:scale(.95)}
+.pick button{transition:transform .2s}
+.pick button:hover{transform:translateY(-3px)}
+.pick button:active{transform:scale(.94)}
+@media(max-width:800px){.demo{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(6,1fr)}.strip button{grid-column:span 2;min-height:84px;font-size:14px}.strip button:nth-child(-n+2){grid-column:span 3}}
+/* Phones */
+@media(max-width:600px){
+  .top{padding:16px 16px 12px;gap:12px}
+  .pick{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .pick button{width:auto;min-height:52px}
+  .fonts{flex-wrap:nowrap;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .fonts::-webkit-scrollbar{display:none}
+  .fonts button{flex:none;min-height:44px;white-space:nowrap}
+  .demo{padding:16px 16px 28px;gap:28px;align-content:center}
+  .demo h2{font-size:clamp(32px,10vw,46px)}
+  .demo p{margin:14px 0 20px;font-size:17px}
+  .acts{gap:10px}
+  .acts span{flex:1 1 auto;text-align:center;white-space:nowrap;padding:13px 18px}
+  .tiles{gap:10px}
+  .tiles div{min-height:104px;padding:14px;font-size:16px}
+  .strip button{min-height:76px;padding:10px 12px}
+  .strip b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><h1 aria-live="polite"></h1><div class="pick" role="group" aria-label="Palettes"></div></header>
+<div class="fonts" role="group" aria-label="Fonts"></div>
+<main class="demo"><div><h2>Your brand, <em>seen from afar</em></h2><p>We build websites and brand identities, and grow you on social media.</p><div class="acts"><span>Start a project</span><span>See our work</span></div></div>
+<div class="tiles"><div>Websites</div><div>Identity</div><div>Social media</div></div></main>
+<div class="strip"></div>
+<script>
+// Color order: background, blocks, text, main accent, second accent
+const palettes = [
+  ["Toxic Palm", "#050505", "#10290F", "#EEF7EA", "#6BFF2E", "#3F8F3A"],
+  ["Palm by Day", "#F3F8EE", "#D5EBCB", "#0B1A0A", "#6BFF2E", "#1F6B2A"],
+  ["Night Jungle", "#062014", "#0E3D26", "#EAF7E4", "#6BFF2E", "#35A062"],
+  ["Palm on Graphite", "#161916", "#2A302A", "#F1F5EC", "#9DFF3C", "#6C9A4E"],
+  ["White Leaf", "#FFFFFF", "#E8F1E4", "#050505", "#6BFF2E", "#0F3D1C"],
+  ["Palm and Sun", "#050505", "#10290F", "#EEF7EA", "#6BFF2E", "#FFD21F"]
+];
+// Fonts: heading font, heading weight, text font
+const fonts = [
+  ["Geologica", 600, "Geologica"],
+  ["Dela Gothic One", 400, "Golos Text"],
+  ["Sofia Sans Condensed", 800, "Sofia Sans"],
+  ["Unbounded", 700, "Manrope"],
+  ["Bricolage Grotesque", 800, "Bricolage Grotesque"],
+  ["Shrikhand", 400, "Outfit"],
+  ["Space Mono", 700, "Space Grotesk"],
+  ["Archivo Black", 400, "Archivo"],
+  ["Red Hat Display", 900, "Red Hat Text"],
+  ["Rubik", 800, "Rubik"],
+  ["Barlow Condensed", 800, "Barlow"],
+  ["JetBrains Mono", 800, "Onest"],
+  ["Geist Mono", 800, "Onest"],
+  ["Fira Code", 700, "Onest"],
+  ["IBM Plex Mono", 700, "Onest"],
+  ["Martian Mono", 800, "Onest"],
+  ["Azeret Mono", 800, "Onest"],
+  ["Red Hat Mono", 700, "Onest"],
+  ["Roboto Mono", 700, "Onest"]
+];
+const roles = ["Background", "Blocks", "Text", "Main accent", "Second accent"];
+const $ = s => document.querySelector(s), root = document.documentElement;
+const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+const fromHash = () => Math.max(0, Math.min(palettes.length, parseInt(location.hash.slice(1)) || 1) - 1);
+let now = fromHash();
+$(".pick").innerHTML = palettes.map(([name, ...c], i) => `<button type="button" aria-label="${i + 1}. ${name}" title="${name}"><i>${[0, 3, 4].map(k => `<span style="background:${c[k]}"></span>`).join("")}</i>${i + 1}</button>`).join("");
+$(".strip").innerHTML = roles.map((r, i) => `<button type="button" title="Copy code" style="background:var(--c${i});color:var(--i${i})"><span>${r}</span><b></b></button>`).join("");
+const picks = [...document.querySelectorAll(".pick button")], swatches = [...document.querySelectorAll(".strip button")];
+function paint() {
+  const [name, ...c] = palettes[now];
+  $("h1").textContent = `${now + 1}. ${name}`;
+  root.dataset.p = now + 1;
+  c.forEach((h, i) => {
+    root.style.setProperty("--c" + i, h);
+    root.style.setProperty("--i" + i, contrast(h, c[0]) > contrast(h, c[2]) ? c[0] : c[2]);
+    swatches[i].lastChild.textContent = h;
+  });
+  // The headline uses an accent only if it is readable on the background
+  root.style.setProperty("--mark", [c[3], c[4], c[2]].find(h => contrast(h, c[0]) >= 3));
+  picks.forEach((b, i) => b.setAttribute("aria-pressed", i === now));
+}
+function go(i) { now = (i + palettes.length) % palettes.length; history.replaceState(null, "", "#" + (now + 1)); paint(); }
+paint();
+picks.forEach((b, i) => b.onclick = () => go(i));
+addEventListener("hashchange", () => { now = fromHash(); paint(); });
+addEventListener("keydown", e => { if (e.key === "ArrowRight") go(now + 1); if (e.key === "ArrowLeft") go(now - 1); });
+$(".fonts").innerHTML = fonts.map(([h, w, t]) => `<button type="button"><span style="font-family:'${h}',sans-serif;font-weight:${w}">${h}</span>${t === h ? "" : ` + <span style="font-family:'${t}',sans-serif">${t}</span>`}</button>`).join("");
+const fontButtons = [...document.querySelectorAll(".fonts button")];
+function setFont(k) {
+  const [h, w, t] = fonts[k];
+  root.style.setProperty("--fh", `"${h}"`); root.style.setProperty("--fw", w); root.style.setProperty("--ft", `"${t}"`);
+  fontButtons.forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+}
+fontButtons.forEach((b, i) => b.onclick = () => { setFont(i); b.scrollIntoView({block: "nearest", inline: "center"}); });
+setFont(0);
+swatches.forEach((b, i) => b.onclick = async () => {
+  let msg = "Copied";
+  try { await navigator.clipboard.writeText(palettes[now][i + 1]); } catch { msg = "Failed"; }
+  b.lastChild.textContent = msg;
+  setTimeout(() => b.lastChild.textContent = palettes[now][i + 1], 1100);
+});
+</script></body></html>
