@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palm Tree Agency: art book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<style>
+/* Black and white paper, one green ink. The pictures in img/artbook are transparent halftones, so the paper color shows through */
+:root{--black:#050505;--white:#FFFFFF;--green:#6BFF2E;--pad:clamp(20px,2.8vw,56px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font:400 clamp(18px,1.4vw,24px)/1.45 "Sofia Sans",sans-serif}
+img{display:block;width:100%;height:auto}
+h1,h2{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:.82;letter-spacing:-.025em}
+h2{font-size:clamp(84px,14vw,290px)}
+p{max-width:32ch;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+nav a:hover,.credits a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+picture{display:block}
+.black{background:var(--black);color:var(--white)}
+.green{background:var(--green)}
+section{position:relative;overflow:hidden}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:8px 32px;padding:0 var(--pad);font-weight:600}
+header nav{display:flex;gap:clamp(16px,2.6vw,48px)}
+header a{display:flex;align-items:center;min-height:64px}
+
+/* Cover: the name is printed in the empty sky */
+.cover{height:min(max(100svh - 64px,50vw),61vw)}
+.cover img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:100% 0}
+.cover div{position:relative;padding:clamp(12px,1.6vw,32px) var(--pad)}
+h1{font-size:7.5vw}
+.cover p{margin-top:.7em;font-weight:600}
+
+/* 3D: the drawing is taller than the page */
+.solid{display:grid;grid-template-columns:7fr 5fr;height:min(max(100svh,640px),64vw)}
+.solid img{position:absolute;left:3vw;top:-6%;width:auto;height:112%}
+.solid div{grid-column:2;align-self:end;padding:var(--pad)}
+.solid h2{font-size:clamp(150px,25vw,520px);margin:0 0 .16em -.03em}
+
+/* Marketing: the headline comes out of the megaphone */
+.shout{display:grid;grid-template-columns:5fr 7fr;align-items:end;padding-top:clamp(56px,9vw,180px)}
+.shout div{align-self:start;padding:3.4vw 0 var(--pad) var(--pad)}
+.shout h2{font-size:clamp(84px,10.6vw,220px)}
+.shout p{margin-top:1.6em}
+
+/* Video editing: 24 frames in one sprite, 8 x 3 */
+.top{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;padding:clamp(56px,7vw,140px) var(--pad) clamp(28px,3vw,60px)}
+.film{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.film i{aspect-ratio:360/468;overflow:hidden}
+.film i::before{content:"";display:block;height:100%;background:url(img/artbook/frames.webp) calc(var(--x)*100%/7) calc(var(--y)*50%)/800% 300%}
+.film .on{background:var(--green)}
+.film .on::before{filter:brightness(0)}
+
+/* SMM */
+.birds img{aspect-ratio:16/9;object-fit:cover;object-position:50% 12%}
+.birds .top{align-items:start;padding-block:clamp(28px,3vw,60px)}
+
+footer{display:grid;grid-template-columns:5fr 2fr 5fr;gap:48px;padding:clamp(56px,7vw,140px) var(--pad) var(--pad)}
+footer b{font:800 clamp(44px,5vw,100px)/.86 "Sofia Sans Condensed",sans-serif;letter-spacing:-.02em;max-width:6ch}
+footer nav a{display:block;padding:10px 0;font-weight:600}
+.credits{font-size:16px}
+.credits p{max-width:none;margin-bottom:.7em}
+
+/* Phones: every page is a poster, the headlines run edge to edge and the pictures have their own coarser halftone (-m files) */
+@media(max-width:760px){
+  header{padding-block:4px;font-size:clamp(15px,4.5vw,20px)}
+  header>a{display:none}
+  header nav{width:100%;justify-content:space-between;gap:12px}
+  header a{min-height:48px;white-space:nowrap}
+  .cover{display:flex;flex-direction:column;height:auto;min-height:calc(100svh - 56px)}
+  .cover div{padding-block:4px 0}
+  .cover picture{position:relative;flex:1;min-height:64vw}
+  .cover img{object-position:86% 0}
+  h1{font-size:min(36vw,17svh);margin-left:-.02em}
+  .cover p{margin:.7em 0 .5em}
+  .solid{display:flex;flex-direction:column;height:auto}
+  .solid img{position:static;width:112%;max-width:none;height:auto;margin:-14vw 0 0 -6%}
+  .solid div{align-self:stretch;padding-block:0 56px}
+  .solid h2{font-size:62vw;margin:.1em 0 .06em -.03em}
+  .shout{display:flex;flex-direction:column;align-items:stretch;padding-top:56px}
+  .shout div{padding:0 var(--pad) 28px}
+  .shout h2{font-size:25.5vw}
+  .shout img{width:108%;max-width:none}
+  .top{flex-direction:column;align-items:start}
+  .top h2{font-size:36vw}
+  .film{grid-template-columns:repeat(4,1fr)}
+  .film i::before{background-image:url(img/artbook/frames-m.webp)}
+  .birds img{aspect-ratio:1;object-position:6% 0}
+  .birds .top{flex-direction:column-reverse;padding-block:32px 56px}
+  .birds .top h2{font-size:52vw;margin-left:-.02em}
+  footer{grid-template-columns:1fr;gap:36px}
+  footer b{font-size:19vw}
+  footer nav{display:grid;grid-template-columns:1fr 1fr}
+  footer nav a{display:flex;align-items:center;min-height:48px;padding:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header id="top">
+  <a href="#top">Palm Tree Agency</a>
+  <nav aria-label="Main"><a href="#3d">3D</a><a href="#marketing">Marketing</a><a href="#editing">Video editing</a><a href="#smm">SMM</a></nav>
+</header>
+<main>
+<section class="cover" id="hero">
+  <div><h1>Palm<br>Tree<br>Agency</h1><p>Your brand, seen from afar</p></div>
+  <picture><source media="(max-width:760px)" srcset="img/artbook/palms-m.webp"><img src="img/artbook/palms.webp" width="2400" height="1470" alt="Palm trees along a waterfront path"></picture>
+</section>
+
+<section class="solid black" id="3d">
+  <picture><source media="(max-width:760px)" srcset="img/artbook/chalice-m.webp"><img src="img/artbook/chalice.webp" width="1500" height="2135" alt="A chalice drawn as a mesh of lines"></picture>
+  <div><h2>3D</h2><p>Placeholder. Two or three lines about 3D go here.</p></div>
+</section>
+
+<section class="shout" id="marketing">
+  <div><h2>Marketing</h2><p>Placeholder. Two or three lines about marketing go here.</p></div>
+  <picture><source media="(max-width:760px)" srcset="img/artbook/megaphone-m.webp"><img src="img/artbook/megaphone.webp" width="1900" height="1667" alt="A man in a flat cap shouting through a large megaphone"></picture>
+</section>
+
+<section class="black" id="editing">
+  <div class="top"><h2>Video<br>editing</h2><p>Placeholder. Two or three lines about video editing go here.</p></div>
+  <div class="film" role="img" aria-label="24 frames of a cockatoo in flight"></div>
+</section>
+
+<section class="birds green" id="smm">
+  <picture><source media="(max-width:760px)" srcset="img/artbook/pigeons-m.webp"><img src="img/artbook/pigeons.webp" width="2400" height="1537" loading="lazy" alt="Three pigeons with small cameras strapped to their chests"></picture>
+  <div class="top"><p>Placeholder. Two or three lines about social media go here.</p><h2>SMM</h2></div>
+</section>
+</main>
+<footer>
+  <b>Palm Tree Agency</b>
+  <nav aria-label="Footer"><a href="#3d">3D</a><a href="#marketing">Marketing</a><a href="#editing">Video editing</a><a href="#smm">SMM</a><a href="palette.html#1">Palettes</a></nav>
+  <div class="credits">
+    <p>Hotel Royal Palm, Miami. Detroit Publishing Co. postcard, New York Public Library</p>
+    <p>Perspective study of a chalice. Paolo Uccello, 15th century</p>
+    <p>Coach Jim Rice of Columbia. Library of Congress</p>
+    <p>Cockatoo flying, plate 758. Eadweard Muybridge</p>
+    <p>Pigeons with cameras. Julius Neubronner</p>
+    <p>© 2026 Palm Tree Agency</p>
+  </div>
+</footer>
+<script>
+// The green frame runs through all 24 frames once when the film comes into view, and again on hover
+const film = document.querySelector(".film");
+for (let i = 0; i < 24; i++) {
+  const f = document.createElement("i");
+  f.style.setProperty("--x", i % 8);
+  f.style.setProperty("--y", i / 8 | 0);
+  film.append(f);
+}
+const frames = [...film.children], rest = 12;
+let timer;
+const show = n => frames.forEach((f, i) => f.classList.toggle("on", i === n));
+function play() {
+  if (timer || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  let n = 0;
+  timer = setInterval(() => {
+    if (n < 24) return show(n++);
+    clearInterval(timer); timer = 0; show(rest);
+  }, 110);
+}
+show(rest);
+film.addEventListener("pointerenter", play);
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: .4 }).observe(film);
+</script></body></html>
