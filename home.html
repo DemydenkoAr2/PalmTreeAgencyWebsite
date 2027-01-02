@@ -20,44 +20,8 @@ let PHOTO_RETURN = 0.05;  // from 0 (they do not return) to 0.3. How fast old ph
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600&display=swap">
-<style>
-/* Palette 1, Toxic Palm: background, blocks, text, main accent, second accent */
-:root{--c0:#050505;--c1:#10290F;--c2:#EEF7EA;--c3:#6BFF2E;--c4:#3F8F3A;--pad:clamp(20px,3vw,56px)}
-*{box-sizing:border-box;margin:0}
-/* The header, text and photos fill the first screen (.first). --free: scroll before the photos stop. --below: empty scroll before the links */
-.stage{position:relative;overflow:clip;--below:40svh;--free:27svh;--size:min(max(46svh,280px),100vw - 2*var(--pad))}
-.first{min-height:100svh;display:flex;flex-direction:column;padding-bottom:var(--size)}
-body{background:var(--c0);color:var(--c2);font:400 clamp(17px,1.3vw,22px)/1.45 "Geologica",sans-serif}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--c2);outline-offset:4px}
-
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 40px;padding:12px var(--pad)}
-header a{display:flex;align-items:center;min-height:48px;transition:color .2s}
-header a:hover{color:var(--c3)}
-header>a{font-weight:600}
-nav{display:flex;gap:clamp(20px,2.6vw,48px)}
-
-.copy{margin-block:auto;padding:32px var(--pad)}
-/* Palm photos: scrolling changes them. They stop in the middle of the screen and pass over the links, clicks go through to the links */
-.palms{display:block;position:sticky;z-index:1;top:calc(100svh - var(--size) - var(--free));width:var(--size);margin:calc(-1*var(--size)) auto 0;aspect-ratio:1;pointer-events:none}
-.card{position:absolute;inset:0;overflow:hidden;background:var(--c1)}
-/* An old photo left behind on the page */
-.trace{position:absolute;z-index:1;left:0;top:0;width:var(--size);height:var(--size);object-fit:cover;pointer-events:none}
-.palms img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card img{opacity:0;transition:opacity 0s var(--fade)}
-/* The new photo fades in on top, the old one stays under it until the fade ends */
-.card .on{opacity:1;transition:opacity var(--fade) ease-in-out}
-h1{font-size:clamp(44px,8vw,168px);font-weight:600;line-height:1;letter-spacing:-.04em;max-width:10em;text-wrap:balance}
-.copy p{margin-top:1.6em;max-width:34ch}
-/* What we do: each line is a link. The bottom padding lets the last link come out from under the photos */
-.services{margin-top:var(--below);padding:clamp(56px,7vw,140px) var(--pad) calc(var(--size) + var(--free) + 32px)}
-.services h2{font-size:inherit;font-weight:400;margin-bottom:1.2em}
-.services ul{list-style:none;padding:0}
-.services a{display:block;width:fit-content;padding:.06em 0;font-size:clamp(44px,8vw,168px);font-weight:600;line-height:1.08;letter-spacing:-.04em;transition:color .2s}
-.services a:hover,.services a:focus-visible{color:var(--c3)}
-.services a:focus-visible{position:relative;z-index:2}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+<!-- After changing a css or js file, raise its ?v= number, so browsers do not use the old copy from the cache -->
+<link rel="stylesheet" href="css/home.css?v=1"></head><body>
 <div class="stage">
 <div class="first">
 <header>
@@ -81,7 +45,7 @@ h1{font-size:clamp(44px,8vw,168px);font-weight:600;line-height:1;letter-spacing:
   </ul>
 </section>
 </div>
-<script src="js/lenis.min.js"></script>
+<script src="js/lenis.min.js?v=1"></script>
 <script>
 const COUNT = 19; // number of photos
 const block = document.querySelector(".palms"), card = block.firstElementChild, photos = [card.firstElementChild];
@@ -171,5 +135,5 @@ if (!still) {
 }
 </script>
 <!-- Settings panel. Delete this line before the site goes live -->
-<script src="js/tuner.js"></script>
+<script src="js/tuner.js?v=1"></script>
 </body></html>
