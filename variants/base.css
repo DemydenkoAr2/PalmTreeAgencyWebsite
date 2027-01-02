@@ -1,0 +1,20 @@
+/* Hallmark · v2.0.0 · prototype · shared rules for three hero variants; tokens live in each page */
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{background:var(--color-bg);color:var(--color-ink);font:400 1.0625rem/1.55 var(--font-body);font-synthesis:none}
+a{color:inherit}
+.page{position:relative;min-height:100svh;max-width:90rem;margin-inline:auto;padding:var(--space-m) var(--space-gutter);display:flex;flex-direction:column}
+.nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-s) var(--space-l)}
+.nav strong{font:var(--weight-display) 1.25rem/1.2 var(--font-display);margin-right:auto}
+.nav a{text-decoration:none;padding-block:var(--space-s)}
+.nav a:hover,.switch a:hover{text-decoration:underline;text-underline-offset:.3em}
+h1{font:var(--weight-display) var(--size-h1)/1.04 var(--font-display);letter-spacing:-.02em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.lede{font-size:1.1875rem;max-width:36ch;text-wrap:balance}
+.cta{display:inline-block;padding:var(--space-s) var(--space-l);background:var(--color-action);color:var(--color-on-action);font:600 1.0625rem/1.55 var(--font-body);text-decoration:none;border-radius:var(--radius)}
+.cta:hover{background:var(--color-ink);color:var(--color-bg)}
+.cta:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--color-ink);outline-offset:4px}
+.switch{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-m);font-size:.9375rem}
+.switch a{padding-block:var(--space-xs)}
+.switch [aria-current]{font-weight:600;text-decoration:none}
+@media(max-width:45rem){.nav a{display:none}}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palm Tree Agency</title>
+<script>
+/* SETTINGS: change the numbers here */
+let PHOTO_STEP = 190;   // pixels of scroll per photo. Smaller: photos change more often
+let PHOTO_FADE = 0;     // seconds a new photo takes to appear. Bigger: softer change
+let SCROLL_SOFT = 0.11; // from 0.02 to 1. Smaller: softer scroll
+let MAGNET_RADIUS = 1500;  // pixels from the center of the photos where the cursor starts to pull them
+let MAGNET_FORCE = 0.05;  // from 0 (off) to 1 (the photos go all the way to the cursor)
+let MAGNET_SPEED = 0.12;   // from 0.02 to 0.5. Bigger: the photos follow the cursor faster
+let MAGNET_STEP = 20;     // without scrolling: pixels the magnet moves the photos per photo change. 0: no change, no trail
+let MAGNET_WAIT = 0.05;   // seconds after the scroll stops before the magnet can change photos again. At least 0.05
+let PHOTO_LIFE = 0.3;     // seconds an old photo lives before it disappears
+let PHOTO_DISSOLVE = 0.2; // seconds of that life spent dissolving. 0: disappears at once
+let PHOTO_GRAY = 1;       // from 0 (old photos keep their color) to 1 (fully black and white)
+let PHOTO_GRAY_TIME = 0.35; // seconds an old photo takes to lose its color. 0: at once
+let PHOTO_TRAIL = 1;      // from 0 (off) to 10. How many old photos can be visible at once
+let PHOTO_RETURN = 0.05;  // from 0 (they do not return) to 0.3. How fast old photos go back to the main one
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600&display=swap">
+<style>
+/* Palette 1, Toxic Palm: background, blocks, text, main accent, second accent */
+:root{--c0:#050505;--c1:#10290F;--c2:#EEF7EA;--c3:#6BFF2E;--c4:#3F8F3A;--pad:clamp(20px,3vw,56px)}
+*{box-sizing:border-box;margin:0}
+/* The header, text and photos fill the first screen (.first). --free: scroll before the photos stop. --below: empty scroll before the links */
+.stage{position:relative;overflow:clip;--below:40svh;--free:27svh;--size:min(max(46svh,280px),100vw - 2*var(--pad))}
+.first{min-height:100svh;display:flex;flex-direction:column;padding-bottom:var(--size)}
+body{background:var(--c0);color:var(--c2);font:400 clamp(17px,1.3vw,22px)/1.45 "Geologica",sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--c2);outline-offset:4px}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 40px;padding:12px var(--pad)}
+header a{display:flex;align-items:center;min-height:48px;transition:color .2s}
+header a:hover{color:var(--c3)}
+header>a{font-weight:600}
+nav{display:flex;gap:clamp(20px,2.6vw,48px)}
+
+.copy{margin-block:auto;padding:32px var(--pad)}
+/* Palm photos: scrolling changes them. They stop in the middle of the screen and pass over the links, clicks go through to the links */
+.palms{display:block;position:sticky;z-index:1;top:calc(100svh - var(--size) - var(--free));width:var(--size);margin:calc(-1*var(--size)) auto 0;aspect-ratio:1;pointer-events:none}
+.card{position:absolute;inset:0;overflow:hidden;background:var(--c1)}
+/* An old photo left behind on the page */
+.trace{position:absolute;z-index:1;left:0;top:0;width:var(--size);height:var(--size);object-fit:cover;pointer-events:none}
+.palms img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card img{opacity:0;transition:opacity 0s var(--fade)}
+/* The new photo fades in on top, the old one stays under it until the fade ends */
+.card .on{opacity:1;transition:opacity var(--fade) ease-in-out}
+h1{font-size:clamp(44px,8vw,168px);font-weight:600;line-height:1;letter-spacing:-.04em;max-width:10em;text-wrap:balance}
+.copy p{margin-top:1.6em;max-width:34ch}
+/* What we do: each line is a link. The bottom padding lets the last link come out from under the photos */
+.services{margin-top:var(--below);padding:clamp(56px,7vw,140px) var(--pad) calc(var(--size) + var(--free) + 32px)}
+.services h2{font-size:inherit;font-weight:400;margin-bottom:1.2em}
+.services ul{list-style:none;padding:0}
+.services a{display:block;width:fit-content;padding:.06em 0;font-size:clamp(44px,8vw,168px);font-weight:600;line-height:1.08;letter-spacing:-.04em;transition:color .2s}
+.services a:hover,.services a:focus-visible{color:var(--c3)}
+.services a:focus-visible{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="stage">
+<div class="first">
+<header>
+  <a href="home.html">Palm Tree Agency</a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a><a href="palette.html">Palettes</a></nav>
+</header>
+<main class="copy">
+  <h1>Your brand, seen from afar</h1>
+  <p>We build websites and brand identities, and grow you on social media.</p>
+</main>
+</div>
+<div class="palms" aria-hidden="true"><div class="card"><img class="on" src="img/palms/web/01.webp" alt=""></div></div>
+<section class="services" id="services">
+  <h2>What we do</h2>
+  <ul>
+    <li><a href="artbook.html#websites">Websites</a></li>
+    <li><a href="artbook.html#marketing">Marketing</a></li>
+    <li><a href="artbook.html#smm">SMM</a></li>
+    <li><a href="artbook.html#3d">3D</a></li>
+    <li><a href="artbook.html#editing">Video editing</a></li>
+  </ul>
+</section>
+</div>
+<script src="js/lenis.min.js"></script>
+<script>
+const COUNT = 19; // number of photos
+const block = document.querySelector(".palms"), card = block.firstElementChild, photos = [card.firstElementChild];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let now = 0, layer = 0, extra = 0, lenis; // extra: photos changed by the magnet
+block.style.setProperty("--fade", PHOTO_FADE + "s");
+for (let i = 2; i <= COUNT && !still; i++) {
+  const img = new Image();
+  img.alt = "";
+  img.src = `img/palms/web/${String(i).padStart(2, "0")}.webp`;
+  photos.push(img);
+  card.append(img);
+}
+// Trail: the page carries the old photo away, the photo goes back to the main one and dissolves at the end of its life
+const traces = [];
+let trailFrame = 0, trailTime = 0;
+function spot() { // where the main photo is on the page
+  const box = card.getBoundingClientRect(), stage = block.parentElement.getBoundingClientRect();
+  return {x: box.left - stage.left, y: box.top - stage.top};
+}
+function leave(photo) {
+  if (PHOTO_TRAIL < 1 || PHOTO_LIFE <= 0) return;
+  const img = photo.cloneNode(), {x, y} = spot();
+  img.className = "trace";
+  img.removeAttribute("style");
+  img.style.transform = `translate(${x}px,${y}px)`;
+  if (PHOTO_GRAY_TIME <= 0) img.style.filter = `grayscale(${PHOTO_GRAY})`;
+  block.before(img);
+  traces.push({img, x, y, born: performance.now(), end: performance.now() + PHOTO_LIFE * 1000});
+  // Too many photos: the oldest ones start to dissolve now
+  const fade = Math.min(PHOTO_DISSOLVE, PHOTO_LIFE) * 1000;
+  traces.slice(0, -PHOTO_TRAIL).forEach(t => t.end = Math.min(t.end, performance.now() + fade));
+  if (!trailFrame) { trailTime = performance.now(); trailFrame = requestAnimationFrame(trail); }
+}
+function trail(time) {
+  const main = spot(), k = 1 - Math.exp(-PHOTO_RETURN * Math.max(0, time - trailTime) * .06);
+  trailTime = time;
+  while (traces.length && traces[0].end <= time) traces.shift().img.remove();
+  const fade = Math.min(PHOTO_DISSOLVE, PHOTO_LIFE) * 1000;
+  for (const t of traces) {
+    t.x += (main.x - t.x) * k;
+    t.y += (main.y - t.y) * k;
+    const gray = PHOTO_GRAY_TIME > 0 ? Math.max(0, Math.min(1, (time - t.born) / 1000 / PHOTO_GRAY_TIME)) : 1;
+    t.img.style.filter = `grayscale(${PHOTO_GRAY * gray})`;
+    t.img.style.opacity = fade ? Math.min(1, (t.end - time) / fade) : 1;
+    t.img.style.transform = `translate(${t.x}px,${t.y}px)`;
+  }
+  trailFrame = traces.length ? requestAnimationFrame(trail) : 0;
+}
+// The scroll position picks the photo. After the last one the loop starts again
+function show() {
+  const to = (Math.floor(Math.max(0, scrollY) / PHOTO_STEP) + extra) % COUNT;
+  if (to === now || !photos[to].complete) return; // keep the old photo until the new one has loaded
+  leave(photos[now]);
+  photos[now].classList.remove("on");
+  photos[now = to].classList.add("on");
+  photos[now].style.zIndex = ++layer;
+}
+if (!still) {
+  addEventListener("scroll", show, {passive: true});
+  show();
+  // Smooth scroll
+  if (window.Lenis) lenis = new Lenis({autoRaf: true, lerp: SCROLL_SOFT, anchors: true});
+  // Magnet: the photos move toward the mouse while it is inside the radius, then glide back
+  let mouse = null, x = 0, y = 0, frame = 0, last = 0, travel = 0, scrolled = -1000;
+  const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(pull); } };
+  function pull(time) {
+    const box = block.getBoundingClientRect();
+    const dx = mouse ? mouse.x - box.left - box.width / 2 : 0, dy = mouse ? mouse.y - box.top - box.height / 2 : 0;
+    const force = Math.hypot(dx, dy) < MAGNET_RADIUS ? MAGNET_FORCE : 0;
+    const k = 1 - Math.exp(-MAGNET_SPEED * Math.max(0, time - last) * .06); // same speed on 60 and 144 Hz screens
+    last = time;
+    const stepX = (dx * force - x) * k, stepY = (dy * force - y) * k;
+    x += stepX;
+    y += stepY;
+    // The same trail from the magnet, only while the page is not scrolling
+    travel = MAGNET_STEP > 0 && time - scrolled > MAGNET_WAIT * 1000 ? travel + Math.hypot(stepX, stepY) : 0;
+    if (travel >= MAGNET_STEP && travel > 0) { travel = 0; extra++; show(); }
+    const done = Math.hypot(dx * force - x, dy * force - y) < .1;
+    if (done) { x = dx * force; y = dy * force; }
+    card.style.transform = `translate(${x}px,${y}px)`;
+    frame = done ? 0 : requestAnimationFrame(pull);
+  }
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mouse = {x: e.clientX, y: e.clientY}; wake(); } }, {passive: true});
+  document.documentElement.addEventListener("pointerleave", () => { mouse = null; wake(); });
+  addEventListener("scroll", () => { scrolled = performance.now(); if (mouse) wake(); }, {passive: true});
+}
+</script>
+<!-- Settings panel. Delete this line before the site goes live -->
+<script src="js/tuner.js"></script>
+</body></html>

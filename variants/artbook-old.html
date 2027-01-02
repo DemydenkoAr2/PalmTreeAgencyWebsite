@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palm Tree Agency: art book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&family=Shrikhand&display=swap">
+<style>
+/* Palette 1, Toxic Palm (.night) and palette 2, Palm by Day (.day).
+   Black and white lead, green is the accent.
+   --bg background, --ink text and blocks, --acid accent */
+.night{--bg:#050505;--ink:#FFFFFF;--acid:#6BFF2E}
+.day{--bg:#FFFFFF;--ink:#050505;--acid:#6BFF2E}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#050505;font:400 18px/1.5 "Geologica",sans-serif}
+/* One section is one spread of the book: a loose 12 x 12 grid with empty space and overlapping blocks */
+.spread{display:grid;grid-template:repeat(12,minmax(0,1fr))/repeat(12,minmax(0,1fr));height:max(100svh,620px);background:var(--bg);color:var(--ink);overflow:hidden}
+.spread>*{position:relative;overflow:hidden;padding:clamp(20px,2.6vw,44px)}
+.spread>.free{z-index:1;overflow:visible;padding-block:0}
+h1,h2{font-weight:800;line-height:.95;letter-spacing:-.05em}
+h1{font-size:min(10.5vw,25svh)}
+h2{font-size:min(10vw,20svh)}
+.end{display:flex;flex-direction:column;justify-content:flex-end}
+.spread>.no{padding:0;font-size:16px;line-height:1}
+.acid{background:var(--acid);color:#050505}.ink{background:var(--ink);color:var(--bg)}
+a{color:inherit;font-weight:600;text-underline-offset:.25em;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.text p{max-width:38ch}
+.big{font-size:clamp(28px,4vw,68px);font-weight:600;line-height:1.05;letter-spacing:-.035em;max-width:9ch}
+/* Header and footer are blocks on the same 12 columns */
+html{scroll-behavior:smooth}
+header,footer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--bg);color:var(--ink)}
+header a,footer nav a{display:flex;align-items:center;min-height:72px;padding:12px clamp(20px,2.6vw,44px);text-decoration:none;transition:background-color .2s,color .2s}
+header a:hover,footer nav a:hover{background:var(--acid);color:#050505}
+header a:focus-visible,footer a:focus-visible{outline-offset:-6px}
+header .name{grid-column:span 5;font-size:20px}
+header nav{grid-column:span 7;display:flex;justify-content:flex-end}
+.spread.cover{height:max(100svh - 72px,560px)}
+footer small{font-size:16px}
+footer .name{grid-column:span 6;padding:clamp(20px,2.6vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:340px}
+footer .name b{font-size:clamp(40px,5.6vw,96px);font-weight:800;line-height:.95;letter-spacing:-.05em}
+footer nav{grid-column:span 6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+footer nav a{align-items:flex-end;padding-block:clamp(20px,2.6vw,44px);font-size:20px}
+/* One flat shape per section */
+.spread>.fig{padding:0}
+.fig svg{display:block;width:100%;height:100%;overflow:visible}
+.fig .i{fill:var(--ink)}.fig .a{fill:var(--acid)}.fig .l{fill:#D5EBCB}
+/* The cutout letter */
+[data-cut] span{white-space:nowrap}
+[data-cut] b{display:inline-block;padding:0 .1em;margin:0 .06em;line-height:1.02;font:400 .92em/1.1 "Shrikhand",serif;letter-spacing:0;rotate:-4deg}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px){
+  .spread{grid-template:none/repeat(6,minmax(0,1fr));grid-auto-rows:7.5svh;height:auto}
+  .spread>*{grid-area:var(--m)!important}
+  h1{font-size:min(23vw,12svh)}
+  h2{font-size:14vw}
+  .spread>.fig{padding:0 20px}
+  .spread>.free.text{justify-content:flex-start;padding-top:28px}
+  body{font-size:16px}
+  .spread.cover{height:auto}
+  header .name,header nav,footer .name,footer nav{grid-column:1/-1}
+  header a{min-height:56px}
+  header nav{justify-content:space-between;padding:0 12px}
+  header nav a{padding:8px;font-size:16px;white-space:nowrap}
+  footer .name{min-height:260px}
+  footer .name b{font-size:15vw}
+  footer nav a{min-height:104px;font-size:18px}
+}
+</style></head><body>
+<!-- grid-area: row start / column start / row end / column end on a 12 x 12 grid. --m is the same for phones. rotate: the tilt of a block -->
+<header class="night" id="top">
+  <a class="name" href="#top">Palm Tree Agency</a>
+  <nav aria-label="Main"><a href="#3d">3D</a><a href="#marketing">Marketing</a><a href="#editing">Video editing</a><a href="#smm">SMM</a></nav>
+</header>
+<main>
+<section class="spread night cover" id="hero">
+  <div class="ink end" style="grid-area:2/7/11/12;--m:8/2/14/7"><p class="big">Your brand, seen from afar</p></div>
+  <div class="acid" style="grid-area:9/11/12/13;--m:13/5/15/7;rotate:-6deg"></div>
+  <div class="free end" style="grid-area:1/1/12/7;--m:1/1/7/7"><h1>Palm<br>Tree<br>Agency</h1></div>
+</section>
+
+<section class="spread day" id="3d">
+  <div class="free end" style="grid-area:2/1/5/7;--m:2/1/4/7"><h2>3D</h2></div>
+  <div class="free text end" style="grid-area:7/1/12/6;--m:4/1/7/7"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
+  <div class="fig" style="grid-area:2/7/12/13;--m:8/1/14/7"><svg viewBox="0 0 346 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="a" d="M173 0 346 100 173 200 0 100Z"/><path class="i" d="M0 100 173 200V400L0 300Z"/><path class="l" d="M346 100 173 200V400L346 300Z"/></svg></div>
+  <div class="no" style="grid-area:12/12/13/13;--m:15/6/16/7">2</div>
+</section>
+
+<section class="spread night" id="marketing">
+  <div class="free end" style="grid-area:2/1/5/13;--m:2/1/4/7"><h2>Marketing</h2></div>
+  <div class="free text end" style="grid-area:7/8/12/12;--m:4/1/7/7"><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+  <div class="fig" style="grid-area:6/1/13/7;--m:8/1/14/7"><svg viewBox="0 0 300 200" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path class="i" d="M0 130H100V200H0ZM100 70H200V200H100Z"/><path class="a" d="M200 0H300V200H200Z"/></svg></div>
+  <div class="no" style="grid-area:12/12/13/13;--m:15/6/16/7">3</div>
+</section>
+
+<section class="spread day" id="editing">
+  <div class="free end" style="grid-area:2/1/5/13;--m:2/1/4/7"><h2 data-cut="2">Video editing</h2></div>
+  <div class="free text end" style="grid-area:7/1/12/6;--m:4/1/7/7"><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
+  <div class="fig" style="grid-area:6/7/12/13;--m:8/1/14/7"><svg viewBox="0 0 420 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="i" d="M0 0H220L160 170H0ZM260 30H420V200H200Z"/></svg></div>
+  <div class="no" style="grid-area:12/12/13/13;--m:15/6/16/7">4</div>
+</section>
+
+<section class="spread night" id="smm">
+  <div class="free end" style="grid-area:8/1/12/7;--m:2/1/4/7"><h2>SMM</h2></div>
+  <div class="free text end" style="grid-area:7/8/12/12;--m:4/1/7/7"><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></div>
+  <div class="fig" style="grid-area:1/8/7/13;--m:8/1/14/7"><svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="a" d="M0 0H300V190H110L50 240V190H0Z"/></svg></div>
+  <div class="no" style="grid-area:12/12/13/13;--m:15/6/16/7">5</div>
+</section>
+</main>
+<footer class="day">
+  <div class="name"><b>Palm Tree Agency</b><small>© 2026 Palm Tree Agency</small></div>
+  <nav aria-label="Footer"><a href="#3d">3D</a><a href="#marketing">Marketing</a><a href="#editing">Video editing</a><a href="#smm">SMM</a><a href="palette.html#1">Palettes</a></nav>
+</footer>
+<script>
+// data-cut: which letter of the headline becomes the green cutout
+document.querySelectorAll("[data-cut]").forEach(title => {
+  const text = title.textContent, n = +title.dataset.cut, cut = document.createElement("b");
+  const start = text.lastIndexOf(" ", n) + 1, end = (text.indexOf(" ", n) + 1 || text.length + 1) - 1, word = document.createElement("span");
+  cut.textContent = text[n];
+  cut.className = "acid";
+  word.append(text.slice(start, n), cut, text.slice(n + 1, end));
+  title.replaceChildren(text.slice(0, start), word, text.slice(end));
+});
+</script></body></html>

@@ -44,6 +44,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tiles div:nth-child(1){grid-column:span 2;background:var(--c1);color:var(--i1)}
 .tiles div:nth-child(2){background:var(--c3);color:var(--i3)}
 .tiles div:nth-child(3){background:var(--c4);color:var(--i4)}
+/* "Palm tree" in many languages. Fixed height, so the page does not jump */
+.palm{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px clamp(20px,3vw,44px) 24px}
+.palm p{height:1.5em;font:var(--fw) clamp(36px,5vw,80px)/1.5 var(--fh),sans-serif;white-space:nowrap}
+.next{flex:none;background:transparent}
+.next:active{transform:scale(.95)}
 .strip{display:grid;grid-template-columns:2.4fr 1.6fr 1fr 1fr 1fr;border-top:1px solid var(--c1)}
 .strip button{min-height:104px;padding:14px clamp(12px,1.6vw,24px);text-align:left;display:flex;flex-direction:column;justify-content:flex-end;transition:background-color .3s}
 .strip button:focus-visible{outline-color:currentColor;outline-offset:-6px}
@@ -95,15 +100,17 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
   .acts span{flex:1 1 auto;text-align:center;white-space:nowrap;padding:13px 18px}
   .tiles{gap:10px}
   .tiles div{min-height:104px;padding:14px;font-size:16px}
+  .palm{flex-direction:column;align-items:stretch;gap:8px;padding:0 16px 20px}
   .strip button{min-height:76px;padding:10px 12px}
   .strip b{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="top"><h1 aria-live="polite"></h1><div class="tools"><button type="button" class="mix">Shuffle fonts</button><a class="book" href="artbook.html">Art book</a></div><div class="pick" role="group" aria-label="Palettes"></div></header>
+<header class="top"><h1 aria-live="polite"></h1><div class="tools"><button type="button" class="mix">Shuffle fonts</button><a class="book" href="artbook.html">Art book</a><a class="book" href="home.html">Home</a></div><div class="pick" role="group" aria-label="Palettes"></div></header>
 <div class="fonts" role="group" aria-label="Fonts"></div>
 <main class="demo"><div><h2>Your brand, <em>seen from afar</em></h2><p>We build websites and brand identities, and grow you on social media.</p><div class="acts"><span>Start a project</span><span>See our work</span></div></div>
 <div class="tiles"><div>Websites</div><div>Identity</div><div>Social media</div></div></main>
+<section class="palm"><p lang="en" aria-live="polite">Palm tree</p><button type="button" class="book next">Change language</button></section>
 <div class="strip"></div>
 <script>
 // Color order: background, blocks, text, main accent, second accent
@@ -260,6 +267,34 @@ $(".mix").onclick = () => {
   };
   timer = setInterval(step, 90);
   step();
+};
+// "Palm tree" in many languages: language code, word
+const palms = [
+  ["en", "Palm tree"], ["ja", "ヤシの木"], ["ru", "Пальма"], ["es", "Palmera"], ["zh-Hans", "棕榈树"], ["fr", "Palmier"],
+  ["ko", "야자수"], ["de", "Palme"], ["ar", "نخلة"], ["pt", "Palmeira"], ["hi", "ताड़ का पेड़"], ["it", "Palma"],
+  ["el", "Φοίνικας"], ["tr", "Palmiye"], ["he", "דקל"], ["th", "ต้นปาล์ม"], ["ka", "პალმა"], ["vi", "Cây cọ"]
+];
+// The button runs through every language, slows down and stops on the next one
+const word = $(".palm p");
+let palm = 0, flipping = false;
+function nextPalm() {
+  palm = (palm + 1) % palms.length;
+  [word.lang, word.textContent] = palms[palm];
+}
+$(".next").onclick = () => {
+  if (flipping) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return nextPalm();
+  const steps = palms.length + 1;
+  let step = 0;
+  flipping = true;
+  word.setAttribute("aria-live", "off");
+  const flip = () => {
+    // Screen readers hear only the final word
+    if (++step === steps) { word.setAttribute("aria-live", "polite"); flipping = false; }
+    nextPalm();
+    if (flipping) setTimeout(flip, 55 + 240 * (step / steps) ** 4);
+  };
+  flip();
 };
 let pageWidth = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== pageWidth) { pageWidth = innerWidth; if (timer) stopShuffle(); } });

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palm Tree Agency: вариант 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Hallmark · custom · idea: "агентство показывает на своём знаке все четыре услуги" · posture: ink blue with a peach panel */
+:root{--color-bg:#111c44;--color-ink:#e9eeff;--color-action:#ffa07d;--color-on-action:#111c44;--color-deep:#c4553a;--color-sky:#a9c4ff;--font-display:"Sofia Sans Condensed",sans-serif;--font-body:"Sofia Sans",sans-serif;--weight-display:800;--size-h1:clamp(3rem,6.2vw,6rem);--radius:.75rem;--space-xs:.5rem;--space-s:.75rem;--space-m:1.5rem;--space-l:2rem;--space-xl:3rem;--space-gutter:clamp(1.25rem,5vw,5rem);}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--space-xl);align-items:center;padding-block:var(--space-l)}
+.copy{display:grid;gap:var(--space-m);justify-items:start}
+h1{line-height:.98}
+.show{display:grid;gap:var(--space-m)}
+.stage{position:relative;height:min(58svh,34rem);min-height:20rem;border-radius:var(--radius);overflow:hidden;background:var(--color-action);color:var(--color-on-action)}
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s}
+.view.on{opacity:1;visibility:visible}
+svg{display:block;width:100%;height:100%;fill:currentColor}
+.logo{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:var(--space-s);padding:var(--space-xl)}
+.name{font:800 clamp(2rem,4vw,3.5rem)/1 var(--font-display)}
+.site{background:var(--color-ink);padding:var(--space-l)}
+.site .name{position:relative;font-size:clamp(2.75rem,6vw,5.5rem);max-width:5ch;margin-top:var(--space-l)}
+.site svg{position:absolute;width:74%;height:auto;right:-18%;bottom:-14%;color:var(--color-action)}
+.solid{background:var(--color-sky);perspective:900px;display:grid;place-items:center}
+.spin{position:relative;height:72%;aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(-34deg)}
+.spin svg{position:absolute;inset:0;color:var(--color-deep)}
+.spin svg:first-child{color:var(--color-action)}
+.on .spin{animation:turn 7s ease-in-out infinite alternate}
+@keyframes turn{to{transform:rotateX(-10deg) rotateY(34deg)}}
+.posts{background:var(--color-deep);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-s);padding:var(--space-m);align-items:center}
+.posts div{aspect-ratio:9/16;max-height:100%;overflow:hidden;position:relative;background:var(--color-action)}
+.posts div:nth-child(2){background:var(--color-bg);color:var(--color-sky)}
+.posts div:nth-child(3){background:var(--color-sky)}
+.posts svg{position:absolute;width:230%;height:auto;left:-20%;top:12%}
+.posts div:nth-child(2) svg{width:90%;left:5%;top:25%}
+.posts div:nth-child(3) svg{left:-110%;top:-8%}
+.pick{display:flex;flex-wrap:wrap;gap:var(--space-xs)}
+.pick button{flex:1 1 auto;font:600 1.0625rem/1.5 var(--font-body);color:var(--color-ink);background:transparent;border:2px solid var(--color-sky);border-radius:var(--radius);padding:var(--space-s) var(--space-m);cursor:pointer}
+.pick button:hover{border-color:var(--color-ink)}
+.pick [aria-pressed=true]{background:var(--color-sky);color:var(--color-bg)}
+@media(max-width:60rem){.hero{grid-template-columns:minmax(0,1fr)}.stage{height:24rem}}
+@media(prefers-reduced-motion:reduce){.on .spin{animation:none}.view{transition:none}}
+</style></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="palm" viewBox="0 0 200 200"><path d="M100 92C88 44 40 34 10 74C42 62 72 70 100 92Z"/><path d="M100 92C112 44 160 34 190 74C158 62 128 70 100 92Z"/><path d="M100 92C66 78 26 96 26 142C46 112 70 98 100 92Z"/><path d="M100 92C134 78 174 96 174 142C154 112 130 98 100 92Z"/><path d="M100 92C76 62 80 26 100 6C120 26 124 62 100 92Z"/><path d="M93 98H107L114 194H86Z"/></symbol></svg>
+<div class="page"><header class="nav"><strong>Palm Tree Agency</strong><a href="#uslugi">Услуги</a><a href="#raboty">Работы</a><a href="#kontakty">Контакты</a></header>
+<main class="hero"><div class="copy"><h1>Один знак работает в четырёх форматах</h1><p class="lede">Делаем логотип, сайт, 3D и соцсети в одном стиле.</p><a class="cta" href="#kontakty">Обсудить проект</a></div>
+<div class="show"><div class="stage">
+<div class="view logo on"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#palm"/></svg><p class="name">Palm Tree</p></div>
+<div class="view site"><strong>Palm Tree</strong><p class="name">Растём вместе</p><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#palm"/></svg></div>
+<div class="view solid"><div class="spin" data-mark></div></div>
+<div class="view posts"><div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#palm"/></svg></div><div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#palm"/></svg></div><div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#palm"/></svg></div></div>
+</div><div class="pick" role="group" aria-label="Формат знака"><button type="button" aria-pressed="true">Логотип</button><button type="button" aria-pressed="false">Сайт</button><button type="button" aria-pressed="false">3D</button><button type="button" aria-pressed="false">Соцсети</button></div></div></main>
+<nav class="switch" aria-label="Варианты первого экрана">
+<a href="1.html">Вариант 1: Крона</a>
+<a href="2.html">Вариант 2: Вывеска</a>
+<a href="3.html" aria-current="page">Вариант 3: Один знак</a>
+</nav></div>
+<script>
+const spin = document.querySelector("[data-mark]");
+for (let i = 0; i < 24; i++) spin.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 200 200" style="transform:translateZ(${(12 - i) * 2}px)"><use href="#palm"/></svg>`);
+const views = [...document.querySelectorAll(".view")], buttons = [...document.querySelectorAll(".pick button")];
+const show = k => { views.forEach((v, i) => v.classList.toggle("on", i === k)); buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === k)); };
+buttons.forEach((b, k) => b.addEventListener("click", () => show(k)));
+if (/^#[1-4]$/.test(location.hash)) show(location.hash[1] - 1);
+</script></body></html>

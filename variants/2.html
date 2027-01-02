@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palm Tree Agency: вариант 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Hallmark · custom · idea: "посетитель пишет своё название и сразу видит объёмную вывеску" · posture: bottle green */
+:root{--color-bg:#07301f;--color-ink:#f3f1d8;--color-action:#ffd66b;--color-on-action:#07301f;--color-side:#b8621b;--color-line:#8fb39b;--font-display:"Dela Gothic One",sans-serif;--font-body:"Golos Text",sans-serif;--weight-display:400;--size-h1:clamp(1.9rem,3.6vw,3.25rem);--radius:3rem;--space-xs:.5rem;--space-s:.75rem;--space-m:1.5rem;--space-l:2rem;--space-xl:3rem;--space-gutter:clamp(1.25rem,5vw,5rem);}
+.stage{flex:1;min-height:15rem;display:grid;place-items:center;perspective:1100px;touch-action:pan-y}
+.sign{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,14deg)) rotateY(var(--ry,-26deg));font:400 6rem/1.1 var(--font-display);white-space:nowrap;color:var(--color-action);transition:transform .25s ease-out}
+.sign span{display:block}
+.sign span+span{position:absolute;inset:0;color:var(--color-side)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-l) var(--space-xl);align-items:end;padding-bottom:var(--space-l)}
+.row>div{display:grid;gap:var(--space-s)}
+form{display:grid;gap:var(--space-s)}
+.field{display:flex;flex-wrap:wrap;gap:var(--space-s)}
+input{flex:1 1 14rem;min-width:0;font:400 1.1875rem/1.5 var(--font-body);color:var(--color-ink);background:transparent;border:2px solid var(--color-line);border-radius:var(--radius);padding:var(--space-s) var(--space-m)}
+@media(max-width:52rem){.row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sign{transition:none}}
+</style></head><body><div class="page"><header class="nav"><strong>Palm Tree Agency</strong><a href="#uslugi">Услуги</a><a href="#raboty">Работы</a><a href="#kontakty">Контакты</a></header>
+<div class="stage" aria-hidden="true"><div class="sign"></div></div>
+<main class="row"><div><h1>Напишите название и увидите его в 3D</h1><p class="lede">А мы сделаем бренд, сайт и продвижение в соцсетях.</p></div>
+<form><label for="n">Название вашего бренда</label><div class="field"><input id="n" maxlength="16" autocomplete="organization" value="Пальма"><a class="cta" href="#kontakty">Обсудить проект</a></div></form></main>
+<nav class="switch" aria-label="Варианты первого экрана">
+<a href="1.html">Вариант 1: Крона</a>
+<a href="2.html" aria-current="page">Вариант 2: Вывеска</a>
+<a href="3.html">Вариант 3: Один знак</a>
+</nav></div>
+<script>
+const stage = document.querySelector(".stage"), sign = document.querySelector(".sign"), input = document.getElementById("n");
+const layers = Array.from({length: 30}, (_, i) => {
+  const s = document.createElement("span"); s.style.transform = `translateZ(${(15 - i) * 2.4}px)`; sign.append(s); return s;
+});
+function fit() {
+  const text = input.value.trim() || "Ваш бренд";
+  layers.forEach(s => s.textContent = text);
+  sign.style.fontSize = "100px";
+  const size = Math.min(stage.clientWidth * .84 / sign.offsetWidth * 100, stage.clientHeight * .72, 300);
+  sign.style.fontSize = size + "px";
+}
+input.addEventListener("input", fit);
+document.querySelector("form").addEventListener("submit", e => e.preventDefault());
+addEventListener("resize", fit); fit(); document.fonts.ready.then(fit);
+document.fonts.load('100px "Dela Gothic One"', "Пальма").then(fit);
+addEventListener("pointermove", e => {
+  sign.style.setProperty("--ry", (e.clientX / innerWidth - .5) * 64 + "deg");
+  sign.style.setProperty("--rx", (.5 - e.clientY / innerHeight) * 36 + "deg");
+});
+</script></body></html>

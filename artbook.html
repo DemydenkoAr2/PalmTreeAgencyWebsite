@@ -32,6 +32,11 @@ header a{display:flex;align-items:center;min-height:64px}
 h1{font-size:7.5vw}
 .cover p{margin-top:.7em;font-weight:600}
 
+/* Websites: the web hangs from the top edge, the headline runs the full width */
+.web img{height:46vw;object-fit:cover;object-position:0 100%}
+.web p{margin:0 var(--pad) 0 auto;width:max-content;font-weight:600}
+.web h2{font-size:30vw;margin:.06em 0 .14em;padding-left:calc(var(--pad) - .02em);white-space:nowrap}
+
 /* 3D: the drawing is taller than the page */
 .solid{display:grid;grid-template-columns:7fr 5fr;height:min(max(100svh,640px),64vw)}
 .solid img{position:absolute;left:3vw;top:-6%;width:auto;height:112%}
@@ -64,9 +69,9 @@ footer nav a{display:block;padding:10px 0;font-weight:600}
 
 /* Phones: every page is a poster, the headlines run edge to edge and the pictures have their own coarser halftone (-m files) */
 @media(max-width:760px){
-  header{padding-block:4px;font-size:clamp(15px,4.5vw,20px)}
+  header{padding-block:4px;font-size:clamp(13px,4.1vw,20px)}
   header>a{display:none}
-  header nav{width:100%;justify-content:space-between;gap:12px}
+  header nav{width:100%;justify-content:space-between;gap:8px}
   header a{min-height:48px;white-space:nowrap}
   .cover{display:flex;flex-direction:column;height:auto;min-height:calc(100svh - 56px)}
   .cover div{padding-block:4px 0}
@@ -74,6 +79,9 @@ footer nav a{display:block;padding:10px 0;font-weight:600}
   .cover img{object-position:86% 0}
   h1{font-size:min(36vw,17svh);margin-left:-.02em}
   .cover p{margin:.7em 0 .5em}
+  .web img{height:auto}
+  .web p{margin:20px var(--pad) 0}
+  .web h2{font-size:28.5vw;margin:.3em 0 .4em}
   .solid{display:flex;flex-direction:column;height:auto}
   .solid img{position:static;width:112%;max-width:none;height:auto;margin:-14vw 0 0 -6%}
   .solid div{align-self:stretch;padding-block:0 56px}
@@ -98,12 +106,18 @@ footer nav a{display:block;padding:10px 0;font-weight:600}
 </style></head><body>
 <header id="top">
   <a href="#top">Palm Tree Agency</a>
-  <nav aria-label="Main"><a href="#3d">3D</a><a href="#marketing">Marketing</a><a href="#editing">Video editing</a><a href="#smm">SMM</a></nav>
+  <nav aria-label="Main"><a href="#websites">Websites</a><a href="#3d">3D</a><a href="#marketing">Marketing</a><a href="#editing">Video editing</a><a href="#smm">SMM</a></nav>
 </header>
 <main>
 <section class="cover" id="hero">
   <div><h1>Palm<br>Tree<br>Agency</h1><p>Your brand, seen from afar</p></div>
   <picture><source media="(max-width:760px)" srcset="img/artbook/palms-m.webp"><img src="img/artbook/palms.webp" width="2400" height="1470" alt="Palm trees along a waterfront path"></picture>
+</section>
+
+<section class="web" id="websites">
+  <picture><source media="(max-width:760px)" srcset="img/artbook/web-m.webp"><img src="img/artbook/web.webp" width="2400" height="1938" alt="A spider web covered in drops of dew"></picture>
+  <p>We design and build websites.</p>
+  <h2>Websites</h2>
 </section>
 
 <section class="solid black" id="3d">
@@ -128,9 +142,10 @@ footer nav a{display:block;padding:10px 0;font-weight:600}
 </main>
 <footer>
   <b>Palm Tree Agency</b>
-  <nav aria-label="Footer"><a href="#3d">3D</a><a href="#marketing">Marketing</a><a href="#editing">Video editing</a><a href="#smm">SMM</a><a href="palette.html#1">Palettes</a></nav>
+  <nav aria-label="Footer"><a href="#websites">Websites</a><a href="#3d">3D</a><a href="#marketing">Marketing</a><a href="#editing">Video editing</a><a href="#smm">SMM</a><a href="palette.html#1">Palettes</a></nav>
   <div class="credits">
     <p>Hotel Royal Palm, Miami. Detroit Publishing Co. postcard, New York Public Library</p>
+    <p>Dew on a spider web. Wilson Bentley, about 1910, The Met</p>
     <p>Perspective study of a chalice. Paolo Uccello, 15th century</p>
     <p>Coach Jim Rice of Columbia. Library of Congress</p>
     <p>Cockatoo flying, plate 758. Eadweard Muybridge</p>
